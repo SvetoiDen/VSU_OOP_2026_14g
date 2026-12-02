@@ -1,6 +1,8 @@
 package ru.vsu.cs.oop26.g14.zajchikov_d_a.my_set_lib.view_matrix;
 
 import ru.vsu.cs.oop26.g14.zajchikov_d_a.my_set_lib.Matrix;
+import ru.vsu.cs.oop26.g14.zajchikov_d_a.my_set_lib.error_matrix.MatrixErrorIndex;
+import ru.vsu.cs.oop26.g14.zajchikov_d_a.my_set_lib.error_matrix.MatrixErrorNull;
 import ru.vsu.cs.oop26.g14.zajchikov_d_a.my_set_lib.utils_matrix.AbstractCell;
 import ru.vsu.cs.oop26.g14.zajchikov_d_a.my_set_lib.utils_matrix.AbstractCol;
 
@@ -10,14 +12,14 @@ public class Col implements AbstractCol {
     private final int col;
 
     public Col(Matrix matrix, int col) {
-        if (matrix == null) throw new IllegalArgumentException("Matrix не может быть null");
-        if (col < 0 || col >= matrix.getCntCol()) throw new IndexOutOfBoundsException("col=" + col);
+        if (matrix == null) throw new MatrixErrorNull("Matrix не может быть null");
+        if (col < 0 || col >= matrix.getCntCol()) throw new MatrixErrorIndex("col=" + col);
         this.matrix = matrix;
         this.col = col;
     }
 
     private void check(int idx) {
-        if (idx < 0 || idx >= size()) throw new IndexOutOfBoundsException("idx=" + idx);
+        if (idx < 0 || idx >= size()) throw new MatrixErrorIndex("idx=" + idx);
     }
 
     @Override

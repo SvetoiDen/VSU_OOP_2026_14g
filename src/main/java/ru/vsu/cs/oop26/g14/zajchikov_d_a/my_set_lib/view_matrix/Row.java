@@ -1,6 +1,8 @@
 package ru.vsu.cs.oop26.g14.zajchikov_d_a.my_set_lib.view_matrix;
 
 import ru.vsu.cs.oop26.g14.zajchikov_d_a.my_set_lib.Matrix;
+import ru.vsu.cs.oop26.g14.zajchikov_d_a.my_set_lib.error_matrix.MatrixErrorIndex;
+import ru.vsu.cs.oop26.g14.zajchikov_d_a.my_set_lib.error_matrix.MatrixErrorNull;
 import ru.vsu.cs.oop26.g14.zajchikov_d_a.my_set_lib.utils_matrix.AbstractCell;
 import ru.vsu.cs.oop26.g14.zajchikov_d_a.my_set_lib.utils_matrix.AbstractRow;
 
@@ -10,8 +12,8 @@ public class Row implements AbstractRow {
     private final int row;
 
     public Row(Matrix matrix, int row) {
-        if (matrix == null) throw new IllegalArgumentException("Matrix не может быть null");
-        if (row < 0 || row >= matrix.getCntRow()) throw new IndexOutOfBoundsException("row=" + row);
+        if (matrix == null) throw new MatrixErrorNull("Matrix не может быть null");
+        if (row < 0 || row >= matrix.getCntRow()) throw new MatrixErrorIndex("row=" + row);
         this.matrix = matrix;
         this.row = row;
     }
@@ -22,7 +24,7 @@ public class Row implements AbstractRow {
     }
 
     private void check(int idx) {
-        if (idx < 0 || idx >= size()) throw new IndexOutOfBoundsException("idx=" + idx);
+        if (idx < 0 || idx >= size()) throw new MatrixErrorIndex("idx=" + idx);
     }
 
     @Override

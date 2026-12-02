@@ -8,8 +8,5 @@ public class Main {
         Matrix m = new Matrix(20, 10);
         ExampleMatrix.ExampleTableTwo(m);
         System.out.println(m);
-
-        Table t1 = m.getTable(0,0, 3, 3);
-        System.out.println(t1);
     }
 }

@@ -1,6 +1,10 @@
 package ru.vsu.cs.oop26.g14.zajchikov_d_a.my_set_lib.view_matrix;
 
 import ru.vsu.cs.oop26.g14.zajchikov_d_a.my_set_lib.Matrix;
+import ru.vsu.cs.oop26.g14.zajchikov_d_a.my_set_lib.error_matrix.MatrixErrorIndex;
+import ru.vsu.cs.oop26.g14.zajchikov_d_a.my_set_lib.error_matrix.MatrixErrorMove;
+import ru.vsu.cs.oop26.g14.zajchikov_d_a.my_set_lib.error_matrix.MatrixErrorNull;
+import ru.vsu.cs.oop26.g14.zajchikov_d_a.my_set_lib.error_matrix.MatrixErrorSize;
 import ru.vsu.cs.oop26.g14.zajchikov_d_a.my_set_lib.utils_matrix.AbstractTable;
 import ru.vsu.cs.oop26.g14.zajchikov_d_a.my_set_lib.utils_matrix.MatrixPrinter;
 
@@ -10,13 +14,13 @@ public class Table implements AbstractTable {
     private int startRow, startCol, endRow, endCol;
 
     public Table(Matrix matrix, int torow, int tocol, int fromrow, int fromcol) {
-        if (matrix == null) throw new IllegalArgumentException("Matrix не может быть null");
+        if (matrix == null) throw new MatrixErrorNull("Matrix не может быть null");
         if (torow > fromrow || tocol > fromcol)
-            throw new IllegalArgumentException(
+            throw new MatrixErrorIndex(
                     "torow <= fromrow и tocol <= fromcol: получили " +
                             torow + ".." + fromrow + " x " + tocol + ".." + fromcol);
         if (torow < 0 || tocol < 0 || fromrow >= matrix.getCntRow() || fromcol >= matrix.getCntCol())
-            throw new IndexOutOfBoundsException("Границы таблицы выходят за пределы матрицы");
+            throw new MatrixErrorSize("Границы таблицы выходят за пределы матрицы");
         this.matrix = matrix;
         this.startRow = torow;
         this.endRow = fromrow;
@@ -69,7 +73,7 @@ public class Table implements AbstractTable {
         int h = getHeight();
         int newEnd = newStartRow + h - 1;
         if (newStartRow < 0 || newEnd >= matrix.getCntRow())
-            throw new IndexOutOfBoundsException("Новая строка вне матрицы: " + newStartRow);
+            throw new MatrixErrorIndex("Новая строка вне матрицы: " + newStartRow);
         this.startRow = newStartRow;
         this.endRow = newEnd;
     }
@@ -79,11 +83,11 @@ public class Table implements AbstractTable {
         int w = getWidth();
         int newEnd = newStartCol + w - 1;
         if (newStartCol < 0 || newEnd >= matrix.getCntCol())
-            throw new IndexOutOfBoundsException("Новый столбец вне матрицы: " + newStartCol);
+            throw new MatrixErrorIndex("Новый столбец вне матрицы: " + newStartCol);
         this.startCol = newStartCol;
         this.endCol = newEnd;
     }
-    
+
     @Override
     public Object getValue(int localRow, int localCol) {
         checkLocal(localRow, localCol);
@@ -98,7 +102,7 @@ public class Table implements AbstractTable {
 
     private void checkLocal(int r, int c) {
         if (r < 0 || r >= getHeight() || c < 0 || c >= getWidth())
-            throw new IndexOutOfBoundsException(
+            throw new MatrixErrorIndex(
                     "Локальные координаты вне таблицы: (" + r + "," + c + ") из " +
                             getHeight() + "x" + getWidth());
     }
@@ -111,7 +115,7 @@ public class Table implements AbstractTable {
         if (posrow < 0 || poscol < 0
                 || posrow + h > matrix.getCntRow()
                 || poscol + w > matrix.getCntCol())
-            throw new IndexOutOfBoundsException(
+            throw new MatrixErrorIndex(
                     "Целевая позиция выходит за пределы матрицы: (" + posrow + "," + poscol + ")");
 
         if (posrow == startRow && poscol == startCol) return;
@@ -122,7 +126,7 @@ public class Table implements AbstractTable {
         boolean overlap = !(newEndRow < startRow || posrow > endRow
                 || newEndCol < startCol || poscol > endCol);
         if (overlap)
-            throw new IllegalStateException(
+            throw new MatrixErrorMove(
                     "Нельзя свопнуть: регионы перекрываются. " +
                             "Для сдвига view без swap используйте setRow/setCol.");
 
@@ -149,11 +153,11 @@ public class Table implements AbstractTable {
 
     @Override
     public Matrix toMatrix() {
-        return matrix.subMatrix(startRow, endRow + 1, startCol, endCol + 1);
+        return matrix.subMatrix(startRow, startCol, endRow + 1, endCol + 1);
     }
 
     @Override
     public String toString() {
-        return MatrixPrinter.buildTable(this);
+        return MatrixPrinter.buildTable(toMatrix());
     }
 }

@@ -1,6 +1,8 @@
 package ru.vsu.cs.oop26.g14.zajchikov_d_a.my_set_lib.view_matrix;
 
 import ru.vsu.cs.oop26.g14.zajchikov_d_a.my_set_lib.Matrix;
+import ru.vsu.cs.oop26.g14.zajchikov_d_a.my_set_lib.error_matrix.MatrixErrorIndex;
+import ru.vsu.cs.oop26.g14.zajchikov_d_a.my_set_lib.error_matrix.MatrixErrorNull;
 import ru.vsu.cs.oop26.g14.zajchikov_d_a.my_set_lib.utils_matrix.AbstractCell;
 
 public class Cell implements AbstractCell {
@@ -10,9 +12,9 @@ public class Cell implements AbstractCell {
     private int col;
 
     public Cell(Matrix matrix, int row, int col) {
-        if (matrix == null) throw new IllegalArgumentException("CELL(Matrix не может быть null)");
-        if (row < 0 || row >= matrix.getCntRow()) throw new IndexOutOfBoundsException("CELL(row=" + row + ")");
-        if (col < 0 || col >= matrix.getCntCol()) throw new IndexOutOfBoundsException("CELL(col=" + col + ")");
+        if (matrix == null) throw new MatrixErrorNull("CELL(Matrix не может быть null)");
+        if (row < 0 || row >= matrix.getCntRow()) throw new MatrixErrorIndex("CELL(row=" + row + ")");
+        if (col < 0 || col >= matrix.getCntCol()) throw new MatrixErrorIndex("CELL(col=" + col + ")");
         this.matrix = matrix;
         this.row = row;
         this.col = col;
@@ -39,11 +41,11 @@ public class Cell implements AbstractCell {
     }
 
     private void setRow(int row) {
-        if (row < 0 || row >= getRow()) throw new IndexOutOfBoundsException("CELL(row not found)");
+        if (row < 0 || row >= getRow()) throw new MatrixErrorIndex("CELL(row not found)");
         this.row = row;
     }
     private void setCol(int col) {
-        if (col < 0 || col >= getRow()) throw new IndexOutOfBoundsException("CELL(col not found)");
+        if (col < 0 || col >= getRow()) throw new MatrixErrorIndex("CELL(col not found)");
         this.col = col;
     }
 
