@@ -2,6 +2,7 @@ package ru.vsu.cs.oop26.g14.zajchikov_d_a.my_set_lib.view_matrix;
 
 import ru.vsu.cs.oop26.g14.zajchikov_d_a.my_set_lib.Matrix;
 import ru.vsu.cs.oop26.g14.zajchikov_d_a.my_set_lib.utils_matrix.AbstractTable;
+import ru.vsu.cs.oop26.g14.zajchikov_d_a.my_set_lib.utils_matrix.MatrixPrinter;
 
 public class Table implements AbstractTable {
 
@@ -33,15 +34,14 @@ public class Table implements AbstractTable {
         return endCol - startCol + 1;
     }
 
-    // ===== Позиция =====
     @Override
-    public int getRow() {
-        return startRow;
+    public Row getRow() {
+        return new Row(matrix, getHeight());
     }
 
     @Override
-    public int getCol() {
-        return startCol;
+    public Col getCol() {
+        return new Col(matrix, getWidth());
     }
 
     @Override
@@ -154,14 +154,6 @@ public class Table implements AbstractTable {
 
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append("Table [").append(startRow).append("..").append(endRow).append("]x[")
-                .append(startCol).append("..").append(endCol).append("]\n");
-        for (int i = 0; i < getHeight(); i++) {
-            for (int j = 0; j < getWidth(); j++)
-                sb.append(getValue(i, j)).append("\t|\t");
-            sb.append("\n");
-        }
-        return sb.toString();
+        return MatrixPrinter.buildTable(this);
     }
 }

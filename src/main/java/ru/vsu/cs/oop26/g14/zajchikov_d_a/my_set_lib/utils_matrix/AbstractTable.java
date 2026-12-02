@@ -1,6 +1,8 @@
 package ru.vsu.cs.oop26.g14.zajchikov_d_a.my_set_lib.utils_matrix;
 
 import ru.vsu.cs.oop26.g14.zajchikov_d_a.my_set_lib.Matrix;
+import ru.vsu.cs.oop26.g14.zajchikov_d_a.my_set_lib.view_matrix.Col;
+import ru.vsu.cs.oop26.g14.zajchikov_d_a.my_set_lib.view_matrix.Row;
 
 public interface AbstractTable {
     void move(int posrow, int poscol);
@@ -9,11 +11,11 @@ public interface AbstractTable {
 
     int getWidth();
 
-    int getRow();
+    Row getRow();
 
     void setRow(int newStartRow);
 
-    int getCol();
+    Col getCol();
 
     void setCol(int newStartCol);
 

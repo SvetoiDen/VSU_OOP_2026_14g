@@ -193,7 +193,6 @@ public class Matrix {
 
     @Override
     public String toString() {
-        MatrixPrinter matrixPrinter = new MatrixPrinter();
-        return matrixPrinter.buildTable(this);
+        return MatrixPrinter.buildTable(this);
     }
 }
