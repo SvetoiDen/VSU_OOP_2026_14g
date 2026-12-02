@@ -1,6 +1,6 @@
-package ru.vsu.cs.oop26.g14.zajchikov_d_a.my_set_lib.utils_matrix;
+package ru.vsu.cs.oop26.g14.zajchikov_d_a.lib_matrix.utils_matrix;
 
-import ru.vsu.cs.oop26.g14.zajchikov_d_a.my_set_lib.Matrix;
+import ru.vsu.cs.oop26.g14.zajchikov_d_a.lib_matrix.Matrix;
 
 public class ExampleMatrix {
     public static void ExampleTableOne(Matrix m) {

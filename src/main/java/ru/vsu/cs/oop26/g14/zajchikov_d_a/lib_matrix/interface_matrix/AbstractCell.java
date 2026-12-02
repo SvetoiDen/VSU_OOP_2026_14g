@@ -1,4 +1,4 @@
-package ru.vsu.cs.oop26.g14.zajchikov_d_a.my_set_lib.utils_matrix;
+package ru.vsu.cs.oop26.g14.zajchikov_d_a.lib_matrix.interface_matrix;
 
 public interface AbstractCell {
     Object getValue();

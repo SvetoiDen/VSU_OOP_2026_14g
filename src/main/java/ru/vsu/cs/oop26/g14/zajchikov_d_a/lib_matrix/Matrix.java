@@ -1,13 +1,13 @@
-package ru.vsu.cs.oop26.g14.zajchikov_d_a.my_set_lib;
+package ru.vsu.cs.oop26.g14.zajchikov_d_a.lib_matrix;
 
-import ru.vsu.cs.oop26.g14.zajchikov_d_a.my_set_lib.error_matrix.MatrixErrorIndex;
-import ru.vsu.cs.oop26.g14.zajchikov_d_a.my_set_lib.error_matrix.MatrixErrorNull;
-import ru.vsu.cs.oop26.g14.zajchikov_d_a.my_set_lib.error_matrix.MatrixErrorSize;
-import ru.vsu.cs.oop26.g14.zajchikov_d_a.my_set_lib.error_matrix.MatrixErrorToFrom;
-import ru.vsu.cs.oop26.g14.zajchikov_d_a.my_set_lib.utils_matrix.MatrixPrinter;
-import ru.vsu.cs.oop26.g14.zajchikov_d_a.my_set_lib.view_matrix.Col;
-import ru.vsu.cs.oop26.g14.zajchikov_d_a.my_set_lib.view_matrix.Row;
-import ru.vsu.cs.oop26.g14.zajchikov_d_a.my_set_lib.view_matrix.Table;
+import ru.vsu.cs.oop26.g14.zajchikov_d_a.lib_matrix.error_matrix.MatrixErrorIndex;
+import ru.vsu.cs.oop26.g14.zajchikov_d_a.lib_matrix.error_matrix.MatrixErrorNull;
+import ru.vsu.cs.oop26.g14.zajchikov_d_a.lib_matrix.error_matrix.MatrixErrorSize;
+import ru.vsu.cs.oop26.g14.zajchikov_d_a.lib_matrix.error_matrix.MatrixErrorToFrom;
+import ru.vsu.cs.oop26.g14.zajchikov_d_a.lib_matrix.utils_matrix.MatrixPrinter;
+import ru.vsu.cs.oop26.g14.zajchikov_d_a.lib_matrix.view_matrix.Col;
+import ru.vsu.cs.oop26.g14.zajchikov_d_a.lib_matrix.view_matrix.Row;
+import ru.vsu.cs.oop26.g14.zajchikov_d_a.lib_matrix.view_matrix.Table;
 
 import java.util.*;
 
