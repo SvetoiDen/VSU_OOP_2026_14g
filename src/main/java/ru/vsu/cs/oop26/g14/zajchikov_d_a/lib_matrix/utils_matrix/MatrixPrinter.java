@@ -8,8 +8,8 @@ public class MatrixPrinter {
         String nl = System.lineSeparator();
         String sep = "\t|\t";
 
-        int col = matrixClass.getCntCol();
-        int row = matrixClass.getCntRow();
+        int col = matrixClass.getSizeCol();
+        int row = matrixClass.getSizeRow();
 
         // 1. Ширина каждого столбца
         int[] width = new int[col];

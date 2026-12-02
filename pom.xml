@@ -4,9 +4,9 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>ru.vsu.cs.oop26.g14.zajchikov_d_a.my_set_lib</groupId>
+    <groupId>ru.vsu.cs.oop26.g14.zajchikov_d_a.lib_matrix</groupId>
     <artifactId>VSU_OOP_TASK_1</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    <version>0.5 - BETA</version>
 
     <properties>
         <maven.compiler.source>21</maven.compiler.source>

@@ -4,18 +4,14 @@ import ru.vsu.cs.oop26.g14.zajchikov_d_a.lib_matrix.Matrix;
 import ru.vsu.cs.oop26.g14.zajchikov_d_a.lib_matrix.view_matrix.Col;
 import ru.vsu.cs.oop26.g14.zajchikov_d_a.lib_matrix.view_matrix.Row;
 
-public interface AbstractTable {
+public interface AbstractTable<T> {
     void move(int posrow, int poscol);
 
     int getHeight();
 
     int getWidth();
 
-    Row getRow();
-
     void setRow(int newStartRow);
-
-    Col getCol();
 
     void setCol(int newStartCol);
 
@@ -27,11 +23,11 @@ public interface AbstractTable {
 
     int getEndCol();
 
-    Object getValue(int localRow, int localCol);
+    T getValue(int localRow, int localCol);
 
-    void setValue(int localRow, int localCol, Object value);
+    void setValue(int localRow, int localCol, T value);
 
-    Matrix getMatrix();
+    Matrix<T> getMatrix();
 
-    Matrix toMatrix();
+    Matrix<T> toMatrix();
 }

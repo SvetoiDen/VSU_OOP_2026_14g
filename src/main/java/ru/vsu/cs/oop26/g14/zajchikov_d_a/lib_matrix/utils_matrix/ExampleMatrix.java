@@ -4,7 +4,7 @@ import ru.vsu.cs.oop26.g14.zajchikov_d_a.lib_matrix.Matrix;
 
 public class ExampleMatrix {
     public static void ExampleTableOne(Matrix m) {
-        if (m.getCntCol() < 10 && m.getCntRow() < 10) {
+        if (m.getSizeCol() < 10 && m.getSizeRow() < 10) {
             System.out.println("ERROR: Row and Col < 10");
             return;
         }
@@ -130,8 +130,8 @@ public class ExampleMatrix {
     }
 
     public static void ExampleTableTwo(Matrix m) {
-        for (int i = 0; i < m.getCntRow(); i++) {
-            for (int j = 0; j < m.getCntCol(); j++) {
+        for (int i = 0; i < m.getSizeRow(); i++) {
+            for (int j = 0; j < m.getSizeCol(); j++) {
                 m.setValue(i, j, (int) (Math.random() * 100 + 20));
             }
         }

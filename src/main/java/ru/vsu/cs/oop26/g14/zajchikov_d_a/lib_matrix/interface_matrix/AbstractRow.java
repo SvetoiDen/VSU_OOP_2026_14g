@@ -1,13 +1,16 @@
 package ru.vsu.cs.oop26.g14.zajchikov_d_a.lib_matrix.interface_matrix;
 
-public interface AbstractRow {
-    void move(int idx, boolean left_or_right);
-    Object getValue(int idx);
-    void sort();
-    void setValue(int idx, Object value);
+import java.util.Comparator;
+import java.util.List;
 
-    // расширения
+public interface AbstractRow<T> {
+    void move(int idx, boolean left_or_right);
+    T getValue(int idx);
+    void sort();
+    void sort(Comparator<? super T> comparator);
+    void setValue(int idx, T value);
+
     int size();
-    AbstractCell getCell(int idx);
-    Object[] toArray();
+    AbstractCell<T> getCell(int idx);
+    List<T> toList();
 }

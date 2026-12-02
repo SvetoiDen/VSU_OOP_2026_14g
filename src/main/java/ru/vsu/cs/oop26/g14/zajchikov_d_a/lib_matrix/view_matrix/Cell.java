@@ -5,63 +5,86 @@ import ru.vsu.cs.oop26.g14.zajchikov_d_a.lib_matrix.error_matrix.MatrixErrorInde
 import ru.vsu.cs.oop26.g14.zajchikov_d_a.lib_matrix.error_matrix.MatrixErrorNull;
 import ru.vsu.cs.oop26.g14.zajchikov_d_a.lib_matrix.interface_matrix.AbstractCell;
 
-public class Cell implements AbstractCell {
+public class Cell<T> implements AbstractCell<T> {
 
-    private final Matrix matrix;
+    private final Matrix<T> matrix;
     private int row;
     private int col;
 
-    public Cell(Matrix matrix, int row, int col) {
-        if (matrix == null) throw new MatrixErrorNull("CELL(Matrix не может быть null)");
-        if (row < 0 || row >= matrix.getCntRow()) throw new MatrixErrorIndex("CELL(row=" + row + ")");
-        if (col < 0 || col >= matrix.getCntCol()) throw new MatrixErrorIndex("CELL(col=" + col + ")");
+    public Cell(Matrix<T> matrix, int row, int col) {
+        if (matrix == null) throw new MatrixErrorNull("Matrix не может быть null");
+        checkRow(row);
+        checkCol(col);
         this.matrix = matrix;
         this.row = row;
         this.col = col;
     }
 
+    private void checkRow(int r) {
+        if (r < 0 || r >= matrix.getSizeRow())
+            throw new MatrixErrorIndex("row=" + r);
+    }
+
+    private void checkCol(int c) {
+        if (c < 0 || c >= matrix.getSizeCol())
+            throw new MatrixErrorIndex("col=" + c);
+    }
+
     @Override
-    public Object getValue() {
+    public T getValue() {
         return matrix.getValue(row, col);
     }
 
     @Override
-    public void setValue(Object value) {
+    public void setValue(T value) {
         matrix.setValue(row, col, value);
     }
 
     @Override
-    public int getRow() {
+    public int getCellRow() {
         return row;
     }
 
     @Override
-    public int getCol() {
+    public int getCellCol() {
         return col;
     }
 
-    private void setRow(int row) {
-        if (row < 0 || row >= getRow()) throw new MatrixErrorIndex("CELL(row not found)");
-        this.row = row;
-    }
-    private void setCol(int col) {
-        if (col < 0 || col >= getRow()) throw new MatrixErrorIndex("CELL(col not found)");
-        this.col = col;
+    @Override
+    public void setCellRow(int newRow) {
+        checkRow(newRow);
+        this.row = newRow;
     }
 
     @Override
-    public void move(int new_row, int new_col) {
-        int old_row = getRow();
-        int old_col = getCol();
+    public void setCellCel(int newCol) {
+        checkCol(newCol);
+        this.col = newCol;
+    }
 
-        setRow(new_row);
-        setCol(new_col);
-        Object temp;
-        Object[][] tempmatrix = matrix.getMatrix();
+    public void move(int newRow, int newCol) {
+        checkRow(newRow);
+        checkCol(newCol);
+        if (newRow == this.row && newCol == this.col) return;
 
-        temp = tempmatrix[old_row][old_col];
-        tempmatrix[old_row][old_col] = tempmatrix[new_row][new_col];
-        tempmatrix[new_row][new_col] = temp;
+        T tmp = matrix.getValue(this.row, this.col);
+        matrix.setValue(this.row, this.col, matrix.getValue(newRow, newCol));
+        matrix.setValue(newRow, newCol, tmp);
+
+        this.row = newRow;
+        this.col = newCol;
+    }
+
+    public void moveRow(boolean up) {
+        int target = up ? row - 1 : row + 1;
+        if (target < 0 || target >= matrix.getSizeRow()) return;
+        move(target, col);
+    }
+
+    public void moveCol(boolean left) {
+        int target = left ? col - 1 : col + 1;
+        if (target < 0 || target >= matrix.getSizeCol()) return;
+        move(row, target);
     }
 
     @Override
