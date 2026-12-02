@@ -3,6 +3,7 @@ package ru.vsu.cs.oop26.g14.zajchikov_d_a.my_set_lib;
 import ru.vsu.cs.oop26.g14.zajchikov_d_a.my_set_lib.utils_matrix.MatrixPrinter;
 import ru.vsu.cs.oop26.g14.zajchikov_d_a.my_set_lib.view_matrix.Col;
 import ru.vsu.cs.oop26.g14.zajchikov_d_a.my_set_lib.view_matrix.Row;
+import ru.vsu.cs.oop26.g14.zajchikov_d_a.my_set_lib.view_matrix.Table;
 
 import java.util.*;
 
@@ -97,6 +98,10 @@ public class Matrix {
         return subMatrix(0, getCntRow(), fromInclusive, toExclusive);
     }
 
+    public Table getTable(int torow, int tocol, int fromrow, int fromcol) {
+        return new Table(this, torow, tocol, fromrow, fromcol);
+    }
+
     public Matrix subMatrix(int rowFrom, int rowTo, int colFrom, int colTo) {
         int row = getCntRow();
         int col = getCntCol();
@@ -106,8 +111,9 @@ public class Matrix {
             throw new IndexOutOfBoundsException("Неверный диапазон столбцов: " + colFrom + ".." + colTo);
         Matrix res = new Matrix(rowTo - rowFrom, colTo - colFrom);
         for (int i = rowFrom; i < rowTo; i++)
-            for (int j = colFrom; j < colTo; j++)
+            for (int j = colFrom; j < colTo; j++) {
                 res.matrix[i - rowFrom][j - colFrom] = matrix[i][j];
+            }
         return res;
     }
 

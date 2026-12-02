@@ -1,5 +1,7 @@
 package ru.vsu.cs.oop26.g14.zajchikov_d_a.my_set_lib.utils_matrix;
+
 import ru.vsu.cs.oop26.g14.zajchikov_d_a.my_set_lib.Matrix;
+import ru.vsu.cs.oop26.g14.zajchikov_d_a.my_set_lib.view_matrix.Table;
 
 public class MatrixPrinter {
     public String buildTable(Matrix matrixClass) {

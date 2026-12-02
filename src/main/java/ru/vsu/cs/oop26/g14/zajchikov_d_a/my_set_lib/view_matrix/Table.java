@@ -83,7 +83,7 @@ public class Table implements AbstractTable {
         this.startCol = newStartCol;
         this.endCol = newEnd;
     }
-
+    
     @Override
     public Object getValue(int localRow, int localCol) {
         checkLocal(localRow, localCol);
